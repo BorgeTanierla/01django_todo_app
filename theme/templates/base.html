@@ -1,0 +1,25 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Django Tailwind</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    {% tailwind_css %}
+    <title>{% block title %}ToDo App{% endblock %}</title>
+</head>
+
+<body class="bg-gray-50">
+<nav class=" flex justify-between items-center p-5 bg-blue-500">
+    <div>
+        <a href="{% url 'home' %}" class="text-white text-2xl">Home</a>
+    </div>
+    <div>
+        <a href="{% url 'create' %}" class="text-white mx-2">Todo</a>
+    </div>
+ </nav>
+ {% block content %}{% endblock %}
+</body>
+</html>
+
